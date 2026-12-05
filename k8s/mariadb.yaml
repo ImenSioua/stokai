@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: db, namespace: stokai }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: db } }
+  template:
+    metadata: { labels: { app: db } }
+    spec:
+      containers:
+        - name: mariadb
+          image: mariadb:10.11
+          env:
+            - { name: MARIADB_DATABASE, value: stokai }
+            - name: MARIADB_ROOT_PASSWORD
+              valueFrom: { secretKeyRef: { name: stokai-secrets, key: DB_PASSWORD } }
+          ports: [{ containerPort: 3306 }]
+          volumeMounts: [{ name: data, mountPath: /var/lib/mysql }]
+      volumes:
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata: { name: db, namespace: stokai }
+spec:
+  selector: { app: db }
+  ports: [{ port: 3306 }]

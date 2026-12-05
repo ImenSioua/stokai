@@ -1,0 +1,21 @@
+# Java / Maven
+backend/target/
+*.class
+# Secrets : ne JAMAIS pousser sur GitHub
+backend/secrets.properties
+.env
+*.pem
+# Node / Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+# IDE
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
+.sts4-cache/
+# OS
+.DS_Store
+Thumbs.db

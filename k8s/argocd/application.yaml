@@ -1,0 +1,19 @@
+# ArgoCD surveille le dossier k8s/ du dépôt GitHub et synchronise Minikube automatiquement (GitOps).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: stokai
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/ImenSioua/stokai.git
+    targetRevision: main
+    path: k8s
+    directory: { exclude: 'argocd/*' }
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: stokai
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: [CreateNamespace=true]

@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: Stokai
+    folder: Stokai
+    type: file
+    options: { path: /var/lib/grafana/dashboards }

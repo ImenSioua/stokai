@@ -1,0 +1,18 @@
+groups:
+  - name: stokai
+    rules:
+      - alert: BackendDown
+        expr: up{job="stokai-backend"} == 0
+        for: 1m
+        labels: { severity: critical }
+        annotations: { summary: "Le backend Stokaï ne répond plus" }
+      - alert: ErreursServeurElevees
+        expr: sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m])) > 0.5
+        for: 2m
+        labels: { severity: warning }
+        annotations: { summary: "Trop d'erreurs 5xx sur l'API" }
+      - alert: MemoireJvmElevee
+        expr: sum(jvm_memory_used_bytes{area="heap"}) / sum(jvm_memory_max_bytes{area="heap"}) > 0.9
+        for: 5m
+        labels: { severity: warning }
+        annotations: { summary: "Mémoire JVM > 90 %" }

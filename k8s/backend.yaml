@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: backend, namespace: stokai }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: backend } }
+  template:
+    metadata: { labels: { app: backend } }
+    spec:
+      containers:
+        - name: backend
+          image: imensioua/stokai-backend:latest   # remplacé par votre pseudo Docker Hub
+          imagePullPolicy: Always
+          ports: [{ containerPort: 8080 }]
+          env:
+            - { name: SPRING_DATASOURCE_URL, value: "jdbc:mariadb://db:3306/stokai" }
+            - { name: DB_USER, value: root }
+            - name: DB_PASSWORD
+              valueFrom: { secretKeyRef: { name: stokai-secrets, key: DB_PASSWORD } }
+            - name: GROQ_API_KEY
+              valueFrom: { secretKeyRef: { name: stokai-secrets, key: GROQ_API_KEY } }
+          readinessProbe:
+            httpGet: { path: /actuator/health, port: 8080 }
+            initialDelaySeconds: 40
+            periodSeconds: 10
+          resources:
+            requests: { memory: 384Mi, cpu: 200m }
+            limits: { memory: 768Mi }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: backend, namespace: stokai }
+spec:
+  selector: { app: backend }
+  ports: [{ port: 8080 }]
