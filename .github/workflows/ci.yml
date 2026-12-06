@@ -46,34 +46,27 @@ jobs:
     name: Images Docker + scan Trivy + push
     needs: [backend, frontend]
     runs-on: ubuntu-latest
+    env:
+      DH: ${{ secrets.DOCKERHUB_USERNAME }}
     steps:
       - uses: actions/checkout@v4
       - name: Construire les images
         run: |
           docker build -t stokai-backend:${{ github.sha }} backend
           docker build -t stokai-frontend:${{ github.sha }} frontend
-      - name: Scan de sécurité Trivy (backend)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: stokai-backend:${{ github.sha }}
-          severity: CRITICAL
-          exit-code: '0'
-      - name: Scan de sécurité Trivy (frontend)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: stokai-frontend:${{ github.sha }}
-          severity: CRITICAL
-          exit-code: '0'
+      - name: Scan de sécurité Trivy (backend et frontend)
+        run: |
+          for app in backend frontend; do
+            docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.69.3 image --severity CRITICAL --exit-code 0 stokai-$app:${{ github.sha }}
+          done
       - name: Connexion Docker Hub
         if: github.ref == 'refs/heads/main' && env.DH != ''
-        env: { DH: '${{ secrets.DOCKERHUB_USERNAME }}' }
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Pousser les images
         if: github.ref == 'refs/heads/main' && env.DH != ''
-        env: { DH: '${{ secrets.DOCKERHUB_USERNAME }}' }
         run: |
           for app in backend frontend; do
             docker tag stokai-$app:${{ github.sha }} ${{ secrets.DOCKERHUB_USERNAME }}/stokai-$app:latest
