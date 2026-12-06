@@ -66,16 +66,16 @@ jobs:
           exit-code: '0'
       - name: Connexion Docker Hub
         if: github.ref == 'refs/heads/main' && env.DH != ''
-        env: { DH: '${{ secrets.imensiouaNAME }}' }
+        env: { DH: '${{ secrets.DOCKERHUB_USERNAME }}' }
         uses: docker/login-action@v3
         with:
-          username: ${{ secrets.imensiouaNAME }}
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Pousser les images
         if: github.ref == 'refs/heads/main' && env.DH != ''
-        env: { DH: '${{ secrets.imensiouaNAME }}' }
+        env: { DH: '${{ secrets.DOCKERHUB_USERNAME }}' }
         run: |
           for app in backend frontend; do
-            docker tag stokai-$app:${{ github.sha }} ${{ secrets.imensiouaNAME }}/stokai-$app:latest
-            docker push ${{ secrets.imensiouaNAME }}/stokai-$app:latest
+            docker tag stokai-$app:${{ github.sha }} ${{ secrets.DOCKERHUB_USERNAME }}/stokai-$app:latest
+            docker push ${{ secrets.DOCKERHUB_USERNAME }}/stokai-$app:latest
           done
