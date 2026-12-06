@@ -66,7 +66,7 @@ bash scripts/git-setup.sh        # (Git Bash) crée main + develop
 ### CI/CD (GitHub Actions — `.github/workflows/ci.yml`)
 Backend (build + tests + SonarCloud) → Frontend (tests + build + `npm audit`) → Docker (build + **Trivy** + push Docker Hub sur `main`).
 
-**Secrets GitHub** (*Settings → Secrets and variables → Actions*) : `SONAR_TOKEN`, `imensiouaNAME`, `DOCKERHUB_TOKEN`. Remplacer `ImenSioua` dans `sonar-project.properties` et `k8s/*` / `k8s/argocd/application.yaml`.
+**Secrets GitHub** (*Settings → Secrets and variables → Actions*) : `SONAR_TOKEN`, `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`. Remplacer `ImenSioua` dans `sonar-project.properties` et `k8s/*` / `k8s/argocd/application.yaml`.
 
 ### Docker
 ```
