@@ -1,4 +1,4 @@
-# ArgoCD surveille le dossier k8s/ du dépôt GitHub et synchronise Minikube automatiquement (GitOps).
+# ArgoCD surveille le dossier k8s/ du dépôt GitHub et synchronise le cluster Kubernetes automatiquement (GitOps).
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
