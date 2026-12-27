@@ -21,7 +21,7 @@ git checkout main && git checkout -b hotfix/correction-login
 # correction, commit, Pull Request vers main ET develop
 ```
 ## 4. Pipeline : ce qui se passe à chaque push
-tests backend → Sonar → tests frontend → build → Docker → Trivy → push Docker Hub (sur main) → ArgoCD déploie sur Minikube.
+tests backend → Sonar → tests frontend → build → Docker → Trivy → push Docker Hub (sur main) → ArgoCD déploie sur Kubernetes (Docker Desktop).
 
 ## 5. User stories (GitHub Projects) — idées
 - En tant que magasinier, je veux enregistrer une sortie de stock.
